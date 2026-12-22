@@ -1,0 +1,275 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - AM Tech & Electronics</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+<link rel="stylesheet" href="~/AMTechElectronics.styles.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+      
+    :root {
+        --primary: #1769aa;
+        --navy: #102a43;
+        --light-blue: #eaf4ff;
+        --page-bg: #f4f7fb;
+        --text-dark: #172b4d;
+    }
+
+    body {
+        background: var(--page-bg);
+        color: var(--text-dark);
+        font-family: Arial, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Navigation theme */
+    .store-navbar {
+        background: linear-gradient(90deg, #102a43, #164e7a);
+        padding: 17px 0;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+    }
+
+    .brand-name {
+        color: white !important;
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    .brand-icon {
+        background: #1685e5;
+        color: white;
+        padding: 9px;
+        border-radius: 9px;
+        margin-right: 8px;
+    }
+
+    .store-navbar .nav-link {
+        color: white !important;
+        font-weight: 600;
+        margin-left: 12px;
+        padding: 9px 15px;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+    .store-navbar .nav-link:hover {
+        background: rgba(255,255,255,0.15);
+        color: #78c6ff !important;
+    }
+
+    /* Main website background */
+    .store-main {
+        flex: 1;
+        padding-top: 30px;
+        padding-bottom: 45px;
+    }
+
+    h1, h2, h3, h4, h5 {
+        color: var(--navy);
+        font-weight: 700;
+    }
+
+    /* Homepage banner */
+    .hero {
+        background: linear-gradient(120deg, #102a43, #1769aa);
+        color: white;
+        padding: 65px 30px;
+        border-radius: 18px;
+        box-shadow: 0 8px 25px rgba(16,42,67,0.15);
+    }
+
+    .hero h1, .hero p {
+        color: white;
+    }
+
+    /* Product and category cards */
+    .product-card, .category-card {
+        background: white !important;
+        border: 1px solid #e1eaf4 !important;
+        border-radius: 16px !important;
+        padding: 25px;
+        box-shadow: 0 5px 18px rgba(20,60,100,0.06);
+        transition: 0.3s;
+    }
+
+    .product-card:hover, .category-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 28px rgba(20,60,100,0.13);
+        border-color: #9bcfff !important;
+    }
+
+    .product-icon, .category-icon {
+        font-size: 55px;
+        margin-bottom: 15px;
+    }
+
+    .text-primary {
+        color: var(--primary) !important;
+    }
+
+    .btn-primary {
+        background: var(--primary);
+        border-color: var(--primary);
+        border-radius: 8px;
+        padding: 9px 20px;
+    }
+
+    .btn-primary:hover {
+        background: var(--navy);
+        border-color: var(--navy);
+    }
+
+    /* Footer */
+    .store-footer {
+        background: #102a43;
+        color: #dce8f5;
+        padding: 25px 0;
+        margin-top: auto;
+    }
+
+    .store-footer p {
+        margin-bottom: 5px;
+    }
+
+    @@media (max-width: 576px) {
+        .brand-name {
+            font-size: 19px;
+        }
+
+        .hero {
+            padding: 40px 18px;
+        }
+
+        .store-navbar .nav-link {
+            margin-left: 0;
+        }
+    }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg store-navbar">
+            <div class="container">
+
+                <a class="navbar-brand brand-name"
+                   asp-controller="Home" asp-action="Index">
+
+                    <span class="brand-icon">⚡</span>
+                    AM Tech & Electronics
+                </a>
+
+                <button class="navbar-toggler bg-light"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+
+                    <ul class="navbar-nav ms-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index">
+                                Home
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Products"
+                               asp-action="Index">
+                                Products
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               href="/Home/Index#categories">
+                                Categories
+                            </a>
+                        </li>
+                        <li class="nav-item">
+    <a class="nav-link"
+       asp-controller="Cart"
+       asp-action="Index">
+        🛒 Cart
+    </a>
+    <li class="nav-item">
+    <a class="nav-link"
+       asp-controller="OrderHistory"
+       asp-action="Index">
+        📦 My Orders
+    </a>
+</li>
+</li>
+<li class="nav-item">
+    <a class="nav-link"
+       asp-controller="Profile"
+       asp-action="Index">
+        My Profile
+    </a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link"
+       asp-controller="Address"
+       asp-action="Index">
+        My Addresses
+    </a>
+</li>
+
+                    </ul>
+                    </ul>
+                    <partial name="_LoginPartial" />
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <main class="store-main">
+        @RenderBody()
+    </main>
+
+    <footer class="store-footer">
+        <div class="container text-center">
+
+            <p class="fw-bold mb-2">
+                ⚡ AM Tech & Electronics
+            </p>
+
+            <p>
+                Your trusted destination for modern technology.
+            </p>
+
+            <p class="mt-2 small">
+                © @DateTime.Now.Year AM Tech & Electronics.
+                All Rights Reserved.
+            </p>
+
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

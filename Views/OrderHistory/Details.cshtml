@@ -1,0 +1,114 @@
+
+@model AMTechElectronics.Models.Order
+
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<div class="container py-5">
+
+    <h2 class="fw-bold mb-4">Order Details</h2>
+
+    <div class="card shadow-sm p-4 mb-4">
+
+        <div class="row">
+
+            <div class="col-md-6">
+                <p><strong>Order ID:</strong> #@Model.OrderId</p>
+                <p><strong>Order Date:</strong> @Model.OrderDate.ToString("dd MMM yyyy")</p>
+                <p><strong>Payment:</strong> @Model.PaymentMethod</p>
+            </div>
+
+            <div class="col-md-6">
+                <p><strong>Status:</strong> @Model.OrderStatus</p>
+                <p>
+                    <strong>Total Amount:</strong>
+                    Rs. @Model.TotalAmount.ToString("N0")
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Delivery Address -->
+
+    <div class="card shadow-sm p-4 mb-4">
+
+        <h5 class="fw-bold mb-3">Delivery Address</h5>
+
+        <p><strong>Name:</strong> @Model.DeliveryFullName</p>
+
+        <p><strong>Phone:</strong> @Model.DeliveryPhoneNumber</p>
+
+        <p><strong>Street Address:</strong> @Model.DeliveryStreetAddress</p>
+
+        <p><strong>City:</strong> @Model.DeliveryCity</p>
+
+        <p><strong>State:</strong> @Model.DeliveryState</p>
+
+        <p><strong>Postal Code:</strong> @Model.DeliveryPostalCode</p>
+
+        <p class="mb-0"><strong>Country:</strong> @Model.DeliveryCountry</p>
+
+    </div>
+
+    <!-- Ordered Products -->
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Ordered Products</h5>
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle mb-0">
+
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Unit Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model.OrderItems)
+                    {
+                        <tr>
+
+                            <td>
+                                @(item.Product?.Name ?? "Product no longer available")
+                            </td>
+
+                            <td>
+                                Rs. @item.UnitPrice.ToString("N0")
+                            </td>
+
+                            <td>
+                                @item.Quantity
+                            </td>
+
+                            <td>
+                                Rs. @((item.UnitPrice * item.Quantity).ToString("N0"))
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <a href="/OrderHistory" class="btn btn-secondary mt-4">
+        Back to Order History
+    </a>
+
+</div>

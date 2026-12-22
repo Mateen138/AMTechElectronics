@@ -1,0 +1,142 @@
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container-fluid py-4">
+
+    <h1 class="fw-bold mb-2">Admin Dashboard</h1>
+    <p class="text-muted mb-4">
+        Welcome to AM Tech & Electronics Management System.
+    </p>
+
+    <!-- Main Statistics -->
+    <div class="row g-4">
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 p-3">
+                <h6 class="text-muted">Total Products</h6>
+                <h2 class="fw-bold text-primary">@ViewBag.TotalProducts</h2>
+                <p class="mb-0">Store products</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 p-3">
+                <h6 class="text-muted">Total Categories</h6>
+                <h2 class="fw-bold text-success">@ViewBag.TotalCategories</h2>
+                <p class="mb-0">Product categories</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 p-3">
+                <h6 class="text-muted">Total Orders</h6>
+                <h2 class="fw-bold text-warning">@ViewBag.TotalOrders</h2>
+                <p class="mb-0">Customer orders</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 p-3">
+                <h6 class="text-muted">Total Customers</h6>
+                <h2 class="fw-bold text-danger">@ViewBag.TotalCustomers</h2>
+                <p class="mb-0">Registered customers</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Additional Statistics -->
+    <h3 class="fw-bold mt-5 mb-3">Sales Overview</h3>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 p-3">
+                <h6 class="text-muted">Total Revenue</h6>
+                <h2 class="fw-bold text-success">
+                    Rs. @(((decimal)ViewBag.TotalRevenue).ToString("N2"))
+                </h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 p-3">
+                <h6 class="text-muted">Pending Orders</h6>
+                <h2 class="fw-bold text-warning">@ViewBag.PendingOrders</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 p-3">
+                <h6 class="text-muted">Delivered Orders</h6>
+                <h2 class="fw-bold text-primary">@ViewBag.DeliveredOrders</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Recent Orders -->
+    <h3 class="fw-bold mt-5 mb-3">Recent Orders</h3>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Order ID</th>
+                    <th>Order Date</th>
+                    <th>Total Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (ViewBag.RecentOrders != null)
+                {
+                    foreach (var order in ViewBag.RecentOrders)
+                    {
+                        <tr>
+                            <td>@order.OrderId</td>
+                            <td>@order.OrderDate.ToString("dd-MMM-yyyy")</td>
+                            <td>Rs. @order.TotalAmount.ToString("N2")</td>
+                            <td>@order.OrderStatus</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Store Management -->
+    <h3 class="fw-bold mt-5 mb-3">Store Management</h3>
+
+    <div class="row g-3">
+
+        <div class="col-md-3">
+            <a href="/Admin/Products" class="btn btn-primary w-100 py-3">
+                Manage Products
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/Admin/Categories" class="btn btn-success w-100 py-3">
+                Manage Categories
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/Admin/Orders" class="btn btn-warning w-100 py-3">
+                Manage Orders
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/Admin/Reviews" class="btn btn-info w-100 py-3">
+                Manage Reviews
+            </a>
+        </div>
+
+    </div>
+
+</div>

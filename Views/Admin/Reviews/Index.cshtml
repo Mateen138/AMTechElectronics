@@ -1,0 +1,69 @@
+
+@model IEnumerable<AMTechElectronics.Models.Review>
+
+@{
+    ViewData["Title"] = "Manage Reviews";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Manage Customer Reviews</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    <div class="card shadow">
+        <div class="card-body">
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Review ID</th>
+                        <th>Product</th>
+                        <th>Rating</th>
+                        <th>Comment</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var review in Model)
+                    {
+                        <tr>
+                            <td>@review.ReviewId</td>
+                            <td>@review.Product?.Name</td>
+                            <td>@review.Rating / 5</td>
+                            <td>@review.Comment</td>
+                            <td>@review.ReviewDate.ToString("dd-MM-yyyy")</td>
+                            <td>
+                                <form asp-controller="AdminReview"
+                                      asp-action="Delete"
+                                      asp-route-id="@review.ReviewId"
+                                      method="post"
+                                      onsubmit="return confirm('Delete this review?');">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <button type="submit"
+                                            class="btn btn-danger btn-sm">
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            @if (!Model.Any())
+            {
+                <p class="text-muted text-center">
+                    No customer reviews found.
+                </p>
+            }
+        </div>
+    </div>
+</div>

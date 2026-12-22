@@ -1,0 +1,107 @@
+
+@model IEnumerable<AMTechElectronics.Models.Product>
+
+@{
+    ViewData["Title"] = "Our Products";
+}
+
+<style>
+    .product-card {
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        padding: 22px;
+        height: 100%;
+        text-align: center;
+        background: white;
+        transition: 0.2s;
+    }
+
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 18px #0002;
+    }
+
+    .product-icon {
+        font-size: 55px;
+        margin-bottom: 15px;
+    }
+
+    .product-title {
+        font-weight: bold;
+    }
+</style>
+
+<div class="container mt-4 mb-5">
+
+    <h1 class="text-center mb-2">Our Products</h1>
+
+    <p class="text-center text-muted mb-4">
+        Explore our latest electronics and technology.
+    </p>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row g-4">
+
+            @foreach (var product in Model)
+            {
+                <div class="col-md-4 col-sm-6">
+                    <div class="product-card">
+
+                        @if (!string.IsNullOrEmpty(product.ImageUrl))
+                        {
+                            <img src="@product.ImageUrl"
+                                 alt="@product.Name"
+                                 class="img-fluid mb-3"
+                                 style="height:150px; object-fit:contain;" />
+                        }
+                        else
+                        {
+                            <div class="product-icon">💻</div>
+                        }
+
+                        <h5 class="product-title">@product.Name</h5>
+
+                        <p class="text-muted">
+                            @product.Description
+                        </p>
+
+                        <h5 class="text-primary">
+                            Rs. @product.Price.ToString("N2")
+                        </h5>
+
+                        <p>
+                            Stock: @product.StockQuantity
+                        </p>
+
+                        @if (product.IsAvailable &&
+                             product.StockQuantity > 0)
+                        {
+                            <span class="badge bg-success">
+                                Available
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">
+                                Out of Stock
+                            </span>
+                        }
+
+                    </div>
+                </div>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="text-center p-5 border rounded">
+            <h4>No Products Available Yet</h4>
+            <p class="text-muted">
+                Products will appear here when added to the database.
+            </p>
+        </div>
+    }
+
+</div>

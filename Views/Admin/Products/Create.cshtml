@@ -1,0 +1,106 @@
+
+@model AMTechElectronics.Models.Product
+
+@{
+    ViewData["Title"] = "Add New Product";
+}
+
+<div class="container py-4">
+
+    <h2 class="fw-bold mb-2">Add New Product</h2>
+    <p class="text-muted">Enter the details of your new product.</p>
+
+    <div class="card shadow-sm border-0 p-4 mt-4">
+
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label">
+                    Product Name
+                </label>
+                <input asp-for="Name" class="form-control"
+                       placeholder="Enter product name" />
+                <span asp-validation-for="Name"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label">
+                    Description
+                </label>
+                <textarea asp-for="Description"
+                          class="form-control" rows="3"
+                          placeholder="Enter product description"></textarea>
+                <span asp-validation-for="Description"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Price" class="form-label">
+                        Price
+                    </label>
+                    <input asp-for="Price" class="form-control"
+                           type="number" step="0.01" min="0.01" />
+                    <span asp-validation-for="Price"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="StockQuantity" class="form-label">
+                        Stock Quantity
+                    </label>
+                    <input asp-for="StockQuantity"
+                           class="form-control" type="number" min="0" />
+                    <span asp-validation-for="StockQuantity"
+                          class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CategoryId" class="form-label">
+                    Category
+                </label>
+                <select asp-for="CategoryId"
+                        asp-items="ViewBag.Categories"
+                        class="form-select">
+                    <option value="">-- Select Category --</option>
+                </select>
+                <span asp-validation-for="CategoryId"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+    <label asp-for="ImageFile" class="form-label">
+        Upload Product Image
+    </label>
+
+    <input asp-for="ImageFile"
+           type="file"
+           accept="image/*"
+           class="form-control" />
+</div>
+
+            <div class="form-check mb-4">
+                <input asp-for="IsAvailable" class="form-check-input" />
+                <label asp-for="IsAvailable" class="form-check-label">
+                    Product is available
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary px-4">
+                Save Product
+            </button>
+
+            <a href="/Admin/Products"
+               class="btn btn-secondary ms-2">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+</div>

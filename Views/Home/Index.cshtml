@@ -1,0 +1,222 @@
+﻿
+@model IEnumerable<AMTechElectronics.Models.Product>
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<style>
+    .hero {
+        background: linear-gradient(120deg, #102a43, #1769aa);
+        color: white;
+        padding: 65px 30px;
+        border-radius: 15px;
+        margin-bottom: 40px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+        font-weight: bold;
+    }
+
+    .category-card, .product-card {
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        padding: 25px;
+        text-align: center;
+        height: 100%;
+        background: white;
+        transition: 0.2s;
+    }
+
+    .category-card:hover, .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 18px #0002;
+    }
+
+    .category-icon {
+        font-size: 42px;
+        margin-bottom: 12px;
+    }
+
+    .product-card img {
+        width: 100%;
+        height: 190px;
+        object-fit: contain;
+        margin-bottom: 15px;
+    }
+
+    .store-heading {
+        font-weight: bold;
+        margin-bottom: 25px;
+    }
+</style>
+
+<div class="hero text-center">
+    <h1>Welcome to AM Tech & Electronics</h1>
+    <p class="lead mt-3">
+        Discover the latest technology at affordable prices.
+    </p>
+    <a href="#products" class="btn btn-light btn-lg mt-3">
+        Explore Products
+    </a>
+</div>
+
+<div class="container">
+
+    <h2 class="store-heading text-center" id="categories">
+        Shop By Category
+    </h2>
+
+    <div class="row g-4 mb-5">
+        @foreach (var category in (ViewBag.Categories as IEnumerable<AMTechElectronics.Models.Category>) ?? Enumerable.Empty<AMTechElectronics.Models.Category>())
+        {
+            <div class="col-md-3 col-6">
+                <a href="/?categoryId=@category.CategoryId"
+                   class="text-decoration-none text-dark">
+                    <div class="category-card">
+    <div class="category-icon">🛍️</div>
+    <h5>@category.Name</h5>
+    <p>@category.Description</p>
+</div>
+                </a>
+            </div>
+        }
+    </div>
+
+    <h2 class="store-heading text-center" id="products">
+        Our Products
+    </h2>
+
+    <form method="get" action="/" class="card p-3 mb-4 shadow-sm">
+        <div class="row g-3">
+
+            <div class="col-md-4">
+                <input type="text"
+                       name="search"
+                       value="@ViewBag.Search"
+                       class="form-control"
+                       placeholder="Search products..." />
+            </div>
+
+            <div class="col-md-3">
+                <select name="categoryId" class="form-select">
+                    <option value="">All Categories</option>
+                    @foreach (var category in (ViewBag.Categories as IEnumerable<AMTechElectronics.Models.Category>) ?? Enumerable.Empty<AMTechElectronics.Models.Category>())
+                    {
+                        <option value="@category.CategoryId"
+                                selected="@(ViewBag.CategoryId == category.CategoryId)">
+                            @category.Name
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <select name="sort" class="form-select">
+                    <option value="">Sort Products</option>
+                    <option value="priceLow" selected="@(ViewBag.Sort == "priceLow")">
+                        Price: Low to High
+                    </option>
+                    <option value="priceHigh" selected="@(ViewBag.Sort == "priceHigh")">
+                        Price: High to Low
+                    </option>
+                    <option value="name" selected="@(ViewBag.Sort == "name")">
+                        Name
+                    </option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">
+                    Search
+                </button>
+            </div>
+
+        </div>
+    </form>
+
+    <div class="row g-4 mb-5">
+
+        @if (Model != null)
+        {
+            @foreach (var product in Model)
+            {
+                <div class="col-md-4 col-sm-6">
+                    <div class="product-card">
+
+                        @if (!string.IsNullOrEmpty(product.ImageUrl))
+                        {
+                            <img src="@product.ImageUrl"
+                                 alt="@product.Name" />
+                        }
+                        else
+                        {
+                            <div style="font-size:65px;">📦</div>
+                        }
+
+                        <h5>@product.Name</h5>
+                        
+
+@if (product.Reviews != null && product.Reviews.Any())
+{
+    var averageRating = product.Reviews.Average(r => r.Rating);
+
+    <p class="text-warning mb-2">
+        ★★★★★
+        <span class="text-dark">
+            (@averageRating.ToString("0.0") / 5)
+        </span>
+        <br />
+        <small class="text-muted">
+            @product.Reviews.Count review(s)
+        </small>
+    </p>
+    
+}
+else
+{
+    <p class="text-muted mb-2">
+        No reviews yet
+    </p>
+    <a asp-controller="Review"
+   asp-action="Create"
+   asp-route-productId="@product.ProductId"
+   class="btn btn-outline-primary btn-sm mt-2">
+    Write a Review
+</a>
+}
+
+
+                        <p>@product.Description</p>
+
+                        <h5 class="text-primary">
+                            Rs. @product.Price.ToString("N0")
+                        </h5>
+
+                        <p class="text-success">
+                            In Stock: @product.StockQuantity
+                        </p>
+
+                        <form action="/Cart/Add/@product.ProductId" method="post">
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-primary w-100">
+        Add to Cart
+    </button>
+</form>
+
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center">
+                <h5>No products found.</h5>
+                <p>Try another search or category.</p>
+            </div>
+        }
+
+    </div>
+
+</div>

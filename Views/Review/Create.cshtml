@@ -1,0 +1,63 @@
+
+@{
+    ViewData["Title"] = "Write a Review";
+}
+
+<div class="container mt-5">
+    <div class="card shadow p-4 mx-auto" style="max-width: 600px;">
+
+        <h2 class="mb-3">Write a Review</h2>
+
+        <h5 class="text-primary">@ViewBag.ProductName</h5>
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["Error"]
+            </div>
+        }
+
+        <form asp-controller="Review"
+              asp-action="Create"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden"
+                   name="productId"
+                   value="@ViewBag.ProductId" />
+
+            <div class="mb-3">
+                <label class="form-label">Rating</label>
+
+                <select name="rating" class="form-select" required>
+                    <option value="">Select Rating</option>
+                    <option value="5">5 - Excellent</option>
+                    <option value="4">4 - Very Good</option>
+                    <option value="3">3 - Good</option>
+                    <option value="2">2 - Fair</option>
+                    <option value="1">1 - Poor</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Your Comment</label>
+
+                <textarea name="comment"
+                          class="form-control"
+                          rows="5"
+                          maxlength="1000"
+                          required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Submit Review
+            </button>
+
+            <a href="/" class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+    </div>
+</div>

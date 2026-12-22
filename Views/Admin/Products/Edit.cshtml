@@ -1,0 +1,90 @@
+
+@model AMTechElectronics.Models.Product
+
+@{
+    ViewData["Title"] = "Edit Product";
+}
+
+<div class="container mt-4">
+    <h2>Edit Product</h2>
+    <hr />
+
+    <form asp-action="Edit"
+      asp-route-id="@Model.ProductId"
+      method="post"
+      enctype="multipart/form-data">
+
+        <input type="hidden" asp-for="ProductId" />
+
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">Product Name</label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Description</label>
+            <textarea asp-for="Description" class="form-control"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Price" class="form-label">Price</label>
+            <input asp-for="Price" class="form-control" />
+            <span asp-validation-for="Price" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="StockQuantity" class="form-label">Stock Quantity</label>
+            <input asp-for="StockQuantity" class="form-control" />
+            <span asp-validation-for="StockQuantity" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="CategoryId" class="form-label">Category</label>
+            <select asp-for="CategoryId"
+                    asp-items="ViewBag.Categories"
+                    class="form-select">
+                <option value="">-- Select Category --</option>
+            </select>
+            <span asp-validation-for="CategoryId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+    <label asp-for="ImageFile" class="form-label">
+        Upload New Product Image
+    </label>
+
+    <input asp-for="ImageFile"
+           type="file"
+           accept="image/*"
+           class="form-control" />
+
+    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+    {
+        <p class="mt-2">Current Image:</p>
+        <img src="@Model.ImageUrl"
+             width="100"
+             height="100"
+             style="object-fit:cover;" />
+    }
+</div>
+
+        <div class="form-check mb-3">
+            <input asp-for="IsAvailable" class="form-check-input" />
+            <label asp-for="IsAvailable" class="form-check-label">
+                Product Available
+            </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Save Changes
+        </button>
+
+        <a href="/Admin/Products" class="btn btn-secondary">
+            Cancel
+        </a>
+    </form>
+</div>

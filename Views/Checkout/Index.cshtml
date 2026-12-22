@@ -1,0 +1,151 @@
+
+@model AMTechElectronics.Models.Cart
+
+@{
+    ViewData["Title"] = "Checkout";
+
+    decimal total = Model.CartItems.Sum(
+        i => i.Product!.Price * i.Quantity);
+
+    var addresses = ViewBag.Addresses
+        as List<AMTechElectronics.Models.Address>
+        ?? new List<AMTechElectronics.Models.Address>();
+}
+
+<div class="container py-5">
+
+    <h2 class="fw-bold mb-4">Checkout</h2>
+
+    <div class="row g-4">
+
+        <div class="col-md-7">
+
+            <div class="card shadow-sm p-4">
+
+                <h4 class="mb-3">Order Summary</h4>
+
+                @foreach (var item in Model.CartItems)
+                {
+                    <div class="d-flex justify-content-between border-bottom py-3">
+                        <div>
+                            <strong>@item.Product!.Name</strong>
+                            <p class="text-muted mb-0">
+                                Quantity: @item.Quantity
+                            </p>
+                        </div>
+
+                        <strong>
+                            Rs. @((item.Product.Price * item.Quantity).ToString("N0"))
+                        </strong>
+                    </div>
+                }
+
+                <div class="d-flex justify-content-between mt-4">
+                    <h5>Total Amount</h5>
+                    <h5 class="text-primary">
+                        Rs. @total.ToString("N0")
+                    </h5>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-5">
+
+            <div class="card shadow-sm p-4">
+
+                <h4 class="mb-3">Delivery Address</h4>
+
+                @if (addresses.Any())
+                {
+                    @foreach (var address in addresses)
+                    {
+                        <div class="form-check border rounded p-3 mb-3">
+
+                            <input class="form-check-input"
+                                   type="radio"
+                                   name="addressId"
+                                   id="address_@address.AddressId"
+                                   value="@address.AddressId"
+                                   form="placeOrderForm"
+                                   required
+                                   checked="@address.IsDefault" />
+
+                            <label class="form-check-label"
+                                   for="address_@address.AddressId">
+
+                                <strong>@address.FullName</strong>
+
+                                @if (address.IsDefault)
+                                {
+                                    <span class="badge bg-success">
+                                        Default
+                                    </span>
+                                }
+
+                                <br />
+
+                                @address.PhoneNumber
+                                <br />
+
+                                @address.StreetAddress
+                                <br />
+
+                                @address.City, @address.State
+                                <br />
+
+                                @address.PostalCode, @address.Country
+
+                            </label>
+
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="alert alert-warning">
+                        You have not added a delivery address yet.
+                        <a href="/Address/Create">Add an address</a>
+                    </div>
+                }
+
+                <hr />
+
+                <h4 class="mb-3">Payment Method</h4>
+
+                <div class="alert alert-info">
+                    <strong>Cash on Delivery (COD)</strong>
+                    <p class="mb-0">
+                        Pay in cash when your order is delivered.
+                    </p>
+                </div>
+
+                <form id="placeOrderForm"
+                      action="/Checkout/PlaceOrder"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <button type="submit"
+                            class="btn btn-primary w-100 mt-3"
+                            disabled="@(!addresses.Any())">
+
+                        Place Order
+
+                    </button>
+
+                </form>
+
+                <a href="/Cart"
+                   class="btn btn-outline-secondary w-100 mt-2">
+                    Back to Cart
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

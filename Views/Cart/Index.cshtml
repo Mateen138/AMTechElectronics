@@ -1,0 +1,114 @@
+
+@model AMTechElectronics.Models.Cart
+
+@{
+    ViewData["Title"] = "Shopping Cart";
+    decimal total = Model?.CartItems.Sum(i => i.Product!.Price * i.Quantity) ?? 0;
+}
+
+<div class="container py-5">
+
+    <h2 class="fw-bold mb-4">My Shopping Cart</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    @if (Model == null || !Model.CartItems.Any())
+    {
+        <div class="card p-5 text-center">
+            <h4>Your cart is empty!</h4>
+            <p class="text-muted">Start shopping and add products to your cart.</p>
+            <a href="/" class="btn btn-primary">Continue Shopping</a>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Subtotal</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in Model.CartItems)
+                        {
+                            <tr>
+                                <td>
+                                    <strong>@item.Product!.Name</strong>
+                                </td>
+
+                                <td>Rs. @item.Product.Price.ToString("N0")</td>
+
+                                <td>
+                                    <form action="/Cart/Update/@item.CartItemId"
+                                          method="post"
+                                          class="d-flex gap-2">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="number"
+                                               name="quantity"
+                                               value="@item.Quantity"
+                                               min="1"
+                                               max="@item.Product.StockQuantity"
+                                               class="form-control"
+                                               style="width:80px;" />
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-primary">
+                                            Update
+                                        </button>
+                                    </form>
+                                </td>
+
+                                <td>
+                                    Rs. @((item.Product.Price * item.Quantity).ToString("N0"))
+                                </td>
+
+                                <td>
+                                    <form action="/Cart/Remove/@item.CartItemId"
+                                          method="post">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-danger">
+                                            Remove
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+
+        <div class="text-end mt-4">
+            <h4>Total: <span class="text-primary">Rs. @total.ToString("N0")</span></h4>
+            <a href="/" class="btn btn-secondary mt-2">
+                Continue Shopping
+            </a>
+        </div>
+        <a href="/Checkout" class="btn btn-success mt-2">
+    Proceed to Checkout
+</a>
+    }
+
+</div>
