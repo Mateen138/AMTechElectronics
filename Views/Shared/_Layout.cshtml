@@ -181,6 +181,17 @@
 
                     <ul class="navbar-nav ms-auto">
 
+@if (User.IsInRole("Admin"))
+{
+    <li class="nav-item">
+        <a class="nav-link"
+           href="/Admin">
+            ⚙️ Admin Dashboard
+        </a>
+    </li>
+}
+
+
                         <li class="nav-item">
                             <a class="nav-link"
                                asp-controller="Home"
